@@ -1,0 +1,56 @@
+## What it shows
+
+| Tab | |
+|---|---|
+| **Files** | The folder tree on disk, as an editor's sidebar: open a folder, press a file to see its diff (or its text). Git-ignored entries dimmed, changed files colored with their status, folders holding changes marked •. **Search** finds any file by name. |
+| **Changes** | The branch and every changed file, grouped (conflicts, staged, unstaged, new), with `+added −removed`. **Diff all** shows every change at once. |
+| **Commits** | The commit graph across all branches, one color per lane; press a commit to see its diff. |
+| **Restore** | Restore points: the project's files as they were before each of Claude's turns. Press one to see what restoring would change; **restore** puts them back. |
+
+A diff opens over the tab it came from; **Back** returns there. The header stays put while the rows scroll (wheel, PageUp/PageDown, Home/End), and anything wider than the panel slides sideways with ◀ ▶.
+
+The panel is drawn like [clawd-debug](https://github.com/itsomidho/clawd-debug)'s pane: a header card with **Git**, the branch as a chip and how the tree stands (or the latest notice), then a key bar; the tabs as pills; and a card with what the tab shows, titled with its name and folder, with a scrollbar. Every key on the bar is always there, dim when it does not apply, and works as soon as the panel has the keyboard (a click, or ctrl+x tab):
+
+| Key | | Key | |
+|---|---|---|---|
+| `h` | back from a diff | `x` | review the diff, or explain the commit |
+| `f` | search, or end the search | `v` | send your review notes |
+| `z` | collapse the tree | `m` | draft a commit message |
+| `d` | diff all | `o` | open the file in your editor |
+| `t` | this turn | `g` | debug the file (with clawd-debug) |
+| `b` | Claude's files only, or all | `r` | refresh |
+
+### What Claude changed
+
+- **This turn**: when Claude starts working on your message, the panel takes a snapshot of the working tree. **This turn** in Changes then shows exactly what Claude changed since your last message, new files included, as one diff. (The snapshot is a git tree object written through a copy of the index: your files, your staged changes and your history are left alone.)
+- Every file Claude writes this session (with Edit, Write, or a shell command) is marked **✦** in Files and Changes. **By Claude** narrows Changes to those files; a `/clear` starts the list over.
+
+### Restore points
+
+Each time Claude starts on your message, the panel keeps a restore point: every file of the project as it stands, tracked or new (git-ignored files left out). **Restore** puts the files back as they were then, whatever changed them since: Claude's edits, files it deleted or moved with a shell command, folders it made, even a new file you never committed. It asks first, and keeps the files as they are now as a restore point too, so a restore can be undone. **Save a restore point now** keeps one whenever you like.
+
+- The last 20 are kept per project. A turn that changed nothing does not add one.
+- They live in a repository of their own inside `.git` (`.git/clawd-git/points.git`): nothing is added to your repository, your history, your branches or `git log --all`, and nothing is pushed. A restore writes files only: your commits, branch and staged changes are left alone.
+- Files only: not the database (a `wp` command, a migration), not git-ignored files (`vendor/`, `node_modules/`, `.env`, uploads).
+- A point reuses the objects your repository already has. A point older than git's cleanup window (two weeks) that relied on an object your repository has since dropped may not restore every file; the panel says so if a restore comes out short.
+
+### Reviewing Claude's work
+
+Read a diff as you would a pull request. The **+** beside a line opens a note on it; type what you want changed and press Enter. Notes show under their lines (**✎**) and gather in Changes under **Review notes**. **Send review** gives them to Claude in one message, each with its file, line and code, then clears them.
+
+### Acting on it
+
+| | |
+|---|---|
+| **+** **−** **↺** on a row | stage, unstage, discard (discard asks first: it cannot be undone) |
+| **Stage all** / **Unstage all** | on a group's header |
+| **Commit** | drafts a message for what is staged, in the style of your recent commits; then **Commit**, **Again**, **Ask Claude** (hand the draft to Claude to adjust and commit), or **Cancel** |
+| **Review** on a diff, **Explain** on a commit | sends Claude a request to review the changes (a file, all of them, or this turn) or explain the commit |
+| **Open** on a file's diff | opens the file in your editor at its first changed line |
+| **▷** on a file's row, **Debug** on its diff | with clawd-debug loaded, opens a PHP, Python or JavaScript file in its debugger pane, to set breakpoints and step through it (hidden without it) |
+
+## Use
+
+`/git-pane` shows or hides the panel; `/git-pane files`, `changes`, `commits`, `restore`, `diff` or `turn` opens it on that tab or view. Click anything in it, or focus it with ctrl+x tab to use its keys. The side pane needs Claude Code's fullscreen layout; on a narrow terminal it waits until there is room.
+
+It refreshes right after each edit or shell command of Claude's. In between it asks git for its status every 2 seconds and reads the rest only when something moved, so a quiet repository costs one `git status` per tick.

@@ -1,0 +1,1 @@
+[clawd-git](https://github.com/itsomidho/clawd-git) · [releases](https://github.com/itsomidho/clawd-git/releases) · part of the [clawd family](https://github.com/itsomidho/clawd-git/wiki/Installation#the-clawd-family) · MIT
