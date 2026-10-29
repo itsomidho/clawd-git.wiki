@@ -2,7 +2,6 @@
 claude plugin validate .
 claude plugin test .
 node --import ./tests/git/loader.mjs --test 'tests/git/*.test.mjs'   # restore points against real git
-python3 docs/demo_gif.py docs/demo.gif   # needs Pillow and FiraCode Nerd Font Mono
 ```
 
 The hooks live in `hooks/`: `register.tsx` wires them, `data.ts` reads git and the disk, `actions.ts` is what a press does, `pages.tsx` builds each tab, `draw.tsx` draws the frames, `checkpoints.ts` keeps and restores restore points, `git.ts` and `icons.ts` are pure helpers with their own tests.
