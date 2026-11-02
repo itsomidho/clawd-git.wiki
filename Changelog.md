@@ -1,5 +1,9 @@
 Every release of clawd-git, newest first, as published on [GitHub](https://github.com/itsomidho/clawd-git/releases).
 
+## v0.9.3 · 2026-11-02
+
+- The tabs read Files, Changes, Restore, Commits, Comments
+
 ## v0.9.2 · 2026-11-02
 
 - Each thread in Comments has a read button that opens it in the dialog
