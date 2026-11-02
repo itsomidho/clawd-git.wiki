@@ -1,5 +1,13 @@
 Every release of clawd-git, newest first, as published on [GitHub](https://github.com/itsomidho/clawd-git/releases).
 
+## v0.7.0 · 2026-11-02
+
+- Comments lists the review threads of the branch's open GitLab merge request (read with glab): author, age, file:line and the comment, unresolved first, the count on the tab
+- Fix hands one thread to Claude with its file, line and replies; Fix all (x) sends every unresolved thread
+- Resolve marks a thread resolved on GitLab after asking; Web opens it in the browser; b shows or hides resolved threads
+- Clear messages when glab is missing or not logged in, the branch has no merge request, or the repository is on GitHub
+- /git-pane comments opens the tab
+
 ## v0.6.2 · 2026-10-29
 
 - Commits: each row fills the card exactly, so the age stays whole ("6 months", not "6") and the ages line up on the right, even when a long message is cut.
