@@ -1,5 +1,12 @@
 Every release of clawd-git, newest first, as published on [GitHub](https://github.com/itsomidho/clawd-git/releases).
 
+## v0.8.0 · 2026-11-02
+
+- Reply on a thread opens a three-line field under the title; Enter posts it on GitLab under your name, Cancel or an empty Enter posts nothing
+- A reply GitLab refuses keeps the field open with your text and says why
+- The reply goes to glab as JSON on stdin, so any text is sent as typed (older glab read a bracketed field value as an array)
+- A press on Reply, or on a diff line's note, now puts the keyboard in the field, so typing no longer goes to the prompt
+
 ## v0.7.1 · 2026-11-02
 
 - Comments hides threads only you wrote in (your username comes from glab); a thread a reviewer replied to stays
