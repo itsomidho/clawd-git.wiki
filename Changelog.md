@@ -1,5 +1,11 @@
 Every release of clawd-git, newest first, as published on [GitHub](https://github.com/itsomidho/clawd-git/releases).
 
+## v0.7.1 · 2026-11-02
+
+- Comments hides threads only you wrote in (your username comes from glab); a thread a reviewer replied to stays
+- b shows all: resolved threads and your own, dim; the summary says how many of each are hidden
+- Your own threads don't count on the tab or in Fix all
+
 ## v0.7.0 · 2026-11-02
 
 - Comments lists the review threads of the branch's open GitLab merge request (read with glab): author, age, file:line and the comment, unresolved first, the count on the tab
