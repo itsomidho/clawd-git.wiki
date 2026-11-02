@@ -1,5 +1,11 @@
 Every release of clawd-git, newest first, as published on [GitHub](https://github.com/itsomidho/clawd-git/releases).
 
+## v0.9.1 · 2026-11-02
+
+- Resolved threads come last in Comments, newest first, a dim line each under Resolved; a press opens one whole in the dialog
+- They still don't count on the tab or in Fix all
+- b now shows or hides only your own threads
+
 ## v0.9.0 · 2026-11-02
 
 - A press on a comment in Comments (its author or its text) opens it in a dialog over the panel: every reply in full, code kept as written
