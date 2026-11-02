@@ -1,5 +1,11 @@
 Every release of clawd-git, newest first, as published on [GitHub](https://github.com/itsomidho/clawd-git/releases).
 
+## v0.9.2 · 2026-11-02
+
+- Each thread in Comments has a read button that opens it in the dialog
+- A comment's author and text are plain text again, so they can be selected
+- Resolved lines still open the dialog on a press
+
 ## v0.9.1 · 2026-11-02
 
 - Resolved threads come last in Comments, newest first, a dim line each under Resolved; a press opens one whole in the dialog
