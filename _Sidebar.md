@@ -1,4 +1,4 @@
-**[clawd-git](https://github.com/itsomidho/clawd-git/wiki/)** 0.8.0
+**[clawd-git](https://github.com/itsomidho/clawd-git/wiki/)** 0.9.0
 
 - [Installation](https://github.com/itsomidho/clawd-git/wiki/Installation)
 - [Usage](https://github.com/itsomidho/clawd-git/wiki/Usage)

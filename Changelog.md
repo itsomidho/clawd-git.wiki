@@ -1,5 +1,12 @@
 Every release of clawd-git, newest first, as published on [GitHub](https://github.com/itsomidho/clawd-git/releases).
 
+## v0.9.0 · 2026-11-02
+
+- A press on a comment in Comments (its author or its text) opens it in a dialog over the panel: every reply in full, code kept as written
+- The dialog takes the keyboard: the arrows scroll it, Escape closes it and the panel comes back
+- Fix, Reply, Resolve and Web work from the dialog; Reply and Resolve go on in the panel
+- A thread that is gone (resolved elsewhere, the merge request changed) says so
+
 ## v0.8.0 · 2026-11-02
 
 - Reply on a thread opens a three-line field under the title; Enter posts it on GitLab under your name, Cancel or an empty Enter posts nothing
